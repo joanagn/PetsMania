@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adote um Amigo - Encontre seu pet para adoção</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        nav {
+            background-color: #388E3C;
+            padding: 0.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+        }
+        
+        nav a:hover {
+            background-color: #2E7D32;
+            border-radius: 4px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            background: #ddd;
+            border: none;
+            cursor: pointer;
+            margin: 0.2rem;
+        }
+        
+        .tab-btn.active {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .pet-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .pet-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .pet-info {
+            padding: 1rem;
+        }
+        
+        .pet-type {
+            display: inline-block;
+            background: #e0f7fa;
+            color: #00838f;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #388E3C;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .pet-detail {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .pet-detail img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        form {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Adote um Amigo</h1>
+        <p>Encontre seu novo companheiro para adoção</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#" class="nav-link" data-section="home">Início</a></li>
+            <li><a href="#" class="nav-link" data-section="pets">Pets para Adoção</a></li>
+            <li><a href="#" class="nav-link" data-section="about">Sobre Nós</a></li>
+            <li><a href="#" class="nav-link" data-section="contact">Contato</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home">
+            <h2>Bem-vindo ao Adote um Amigo</h2>
+            <p>Conectamos animais que precisam de um lar com pessoas que querem adotar um pet. Todos os nossos animais são vacinados, vermifugados e castrados.</p>
+        </section>
+        
+        <!-- Pets Section -->
+        <section id="pets" class="hidden">
+            <h2>Pets Disponíveis para Adoção</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-type="all">Todos</button>
+                <button class="tab-btn" data-type="dog">Cachorros</button>
+                <button class="tab-btn" data-type="cat">Gatos</button>
+                <button class="tab-btn" data-type="other">Outros</button>
+            </div>
+            
+            <div class="pets-grid">
+                <!-- Pet 1 - Max -->
+                <div class="pet-card" data-type="dog">
+                    <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?q=80&w=2070" alt="Cachorro Golden">
+                    <div class="pet-info">
+                        <h3>Max</h3>
+                        <span class="pet-type">Cachorro</span>
+                        <p>Golden Retriever, 2 anos, macho</p>
+                        <button class="btn view-detail" data-id="1">Ver Detalhes</button>
+                    </div>
+                </div>
+                
+                <!-- Pet 2 - Luna -->
+                <div class="pet-card" data-type="cat">
+                    <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=1974" alt="Gato">
+                    <div class="pet-info">
+                        <h3>Luna</h3>
+                        <span class="pet-type">Gato</span>
+                        <p>SRD, 1 ano, fêmea</p>
+                        <button class="btn view-detail" data-id="2">Ver Detalhes</button>
+                    </div>
+                </div>
+                
+                <!-- Pet 3 - Rocky -->
+                <div class="pet-card" data-type="dog">
+                    <img src="https://images.unsplash.com/photo-1517423568366-8b83523034fd?q=80&w=1935" alt="Cachorro Husky">
+                    <div class="pet-info">
+                        <h3>Rocky</h3>
+                        <span class="pet-type">Cachorro</span>
+                        <p>Husky Siberiano, 3 anos, macho</p>
+                        <button class="btn view-detail" data-id="3">Ver Detalhes</button>
+                    </div>
+                </div>
+                
+                <!-- Pet 4 - Cotton -->
+                <div class="pet-card" data-type="other">
+                    <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?q=80&w=1974" alt="Coelho">
+                    <div class="pet-info">
+                        <h3>Cotton</h3>
+                        <span class="pet-type">Coelho</span>
+                        <p>Holland Lop, 6 meses, fêmea</p>
+                        <button class="btn view-detail" data-id="4">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pet Detail Section -->
+        <section id="pet-detail" class="hidden">
+            <button class="btn" id="back-btn">Voltar</button>
+            <div class="pet-detail">
+                <h2 id="detail-name">Max</h2>
+                <span class="pet-type" id="detail-type">Cachorro</span>
+                <img id="detail-img" src="" alt="Foto do pet" style="max-width: 300px; margin: 1rem 0;">
+                
+                <h3>Informações:</h3>
+                <p><strong>Raça:</strong> <span id="detail-breed">Golden Retriever</span></p>
+                <p><strong>Idade:</strong> <span id="detail-age">2 anos</span></p>
+                <p><strong>Sexo:</strong> <span id="detail-gender">Macho</span></p>
+                <p><strong>Tamanho:</strong> <span id="detail-size">Grande</span></p>
+                
+                <h3>Sobre:</h3>
+                <p id="detail-description">Max é um Golden Retriever extremamente amigável e brincalhão. Adora correr no parque e nadar. Já está acostumado com crianças e outros animais. Veio para adoção porque sua família anterior não podia mais cuidar dele devido a mudança para um apartamento pequeno.</p>
+                
+                <button class="btn" id="adopt-btn">Quero Adotar!</button>
+            </div>
+        </section>
+        
+        <!-- Adoption Form Section -->
+        <section id="adoption-form" class="hidden">
+            <h2>Formulário de Adoção</h2>
+            <p>Preencha o formulário para iniciar o processo de adoção:</p>
+            
+            <form id="form-adocao">
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefone">Telefone *</label>
+                    <input type="tel" id="telefone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="endereco">Endereço *</label>
+                    <input type="text" id="endereco" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experiencia">Você já teve pets antes? *</label>
+                    <select id="experiencia" required>
+                        <option value="">Selecione...</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="motivo">Por que quer adotar este pet? *</label>
+                    <textarea id="motivo" rows="4" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Enviar Formulário</button>
+            </form>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="hidden">
+            <h2>Sobre Nós</h2>
+            <p>Somos uma organização sem fins lucrativos que trabalha para encontrar lares amorosos para animais abandonados. Nossos pets são cuidados, vacinados e castrados antes da adoção.</p>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="hidden">
+            <h2>Contato</h2>
+            <p>Email: contato@adoteumamigo.org</p>
+            <p>Telefone: (11) 1234-5678</p>
+            <p>Endereço: Rua dos Animais, 123 - São Paulo/SP</p>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Adote um Amigo. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Dados detalhados dos pets
+        const petsData = {
+            1: {
+                name: "Max",
+                type: "Cachorro",
+                breed: "Golden Retriever",
+                age: "2 anos",
+                gender: "Macho",
+                size: "Grande",
+                description: "Max é um Golden Retriever extremamente amigável e brincalhão. Adora correr no parque e nadar. Já está acostumado com crianças e outros animais. Veio para adoção porque sua família anterior não podia mais cuidar dele devido a mudança para um apartamento pequeno.",
+                img: "https://images.unsplash.com/photo-1561037404-61cd46aa615b?q=80&w=2070"
+            },
+            2: {
+                name: "Luna",
+                type: "Gato",
+                breed: "SRD",
+                age: "1 ano",
+                gender: "Fêmea",
+                size: "Pequeno",
+                description: "Luna é uma gatinha dócil e carinhosa. Adora brincar com bolinhas de papel e tirar longos cochilos no sol. Foi resgatada das ruas quando era filhote e está pronta para encontrar um lar definitivo.",
+                img: "https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=1974"
+            },
+            3: {
+                name: "Rocky",
+                type: "Cachorro",
+                breed: "Husky Siberiano",
+                age: "3 anos",
+                gender: "Macho",
+                size: "Grande",
+                description: "Rocky é um Husky cheio de energia que precisa de espaço para correr. Inteligente e um pouco teimoso, ele adora desafios e brincadeiras que estimulem sua mente. Ideal para quem gosta de atividades ao ar livre.",
+                img: "https://images.unsplash.com/photo-1517423568366-8b83523034fd?q=80&w=1935"
+            },
+            4: {
+                name: "Cotton",
+                type: "Coelho",
+                breed: "Holland Lop",
+                age: "6 meses",
+                gender: "Fêmea",
+                size: "Pequeno",
+                description: "Cotton é uma coelhinha tranquila e curiosa. Adora mastigar feno fresco e explorar ambientes seguros. Precisa de uma gaiola espaçosa e tempo fora dela para se exercitar diariamente.",
+                img: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?q=80&w=1974"
+            }
+        };
+
+        // Navigation between sections
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = link.getAttribute('data-section');
+                
+                // Hide all sections
+                sections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show selected section
+                if (sectionId === 'pets') {
+                    document.getElementById('pets').classList.remove('hidden');
+                    document.getElementById('pet-detail').classList.add('hidden');
+                    document.getElementById('adoption-form').classList.add('hidden');
+                } else {
+                    document.getElementById(sectionId).classList.remove('hidden');
+                }
+            });
+        });
+        
+        // Tab filtering
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const petCards = document.querySelectorAll('.pet-card');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                tabBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const type = btn.dataset.type;
+                
+                // Filter pets
+                petCards.forEach(card => {
+                    if (type === 'all' || card.dataset.type === type) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // View pet details
+        const viewDetailBtns = document.querySelectorAll('.view-detail');
+        
+        viewDetailBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const petId = btn.getAttribute('data-id');
+                const pet = petsData[petId];
+                
+                // Update detail page
+                document.getElementById('detail-name').textContent = pet.name;
+                document.getElementById('detail-type').textContent = pet.type;
+                document.getElementById('detail-img').src = pet.img;
+                document.getElementById('detail-breed').textContent = pet.breed;
+                document.getElementById('detail-age').textContent = pet.age;
+                document.getElementById('detail-gender').textContent = pet.gender;
+                document.getElementById('detail-size').textContent = pet.size;
+                document.getElementById('detail-description').textContent = pet.description;
+                
+                // Show detail page
+                document.getElementById('pets').classList.add('hidden');
+                document.getElementById('pet-detail').classList.remove('hidden');
+            });
+        });
+        
+        // Back button
+        document.getElementById('back-btn').addEventListener('click', () => {
+            document.getElementById('pet-detail').classList.add('hidden');
+            document.getElementById('pets').classList.remove('hidden');
+        });
+        
+        // Adopt button
+        document.getElementById('adopt-btn').addEventListener('click', () => {
+            document.getElementById('pet-detail').classList.add('hidden');
+            document.getElementById('adoption-form').classList.remove('hidden');
+        });
+        
+        // Form submission
+        document.getElementById('form-adocao').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Obrigado pelo seu interesse! Entraremos em contato em breve para continuar o processo de adoção.');
+            document.getElementById('adoption-form').classList.add('hidden');
+            document.getElementById('pets').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
